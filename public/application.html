@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Apply Admission</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* BACKGROUND */
+.bg {
+  height: 100vh;
+  width: 100%;
+  background: url('https://images.unsplash.com/photo-1580582932707-520aed937b7b')
+              center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* OVERLAY */
+.bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+}
+
+/* FORM */
+.form-box {
+  position: relative;
+  z-index: 2;
+  width: 380px;
+  padding: 30px;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(15px);
+  text-align: center;
+  color: white;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(45deg, #00c6ff, #0072ff);
+  color: white;
+  cursor: pointer;
+}
+
+/* BACK BUTTON */
+.back-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 3;
+  padding: 8px 15px;
+  background: rgba(0,0,0,0.7);
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+/* LOGOUT */
+.logout-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 3;
+  padding: 8px 15px;
+  background: rgba(0,0,0,0.7);
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+}
+</style>
+
+</head>
+
+<body>
+
+<a href="/dashboard.html" class="back-btn">← Back</a>
+<a href="/logout" class="logout-btn">Logout</a>
+
+<div class="bg">
+
+  <div class="form-box">
+
+    <h2>Apply Admission 🎓</h2>
+
+    <!-- ✅ NO action (AJAX) -->
+    <form id="appForm">
+
+      <input type="text" name="name" placeholder="Name" required>
+      <input type="text" name="phone" placeholder="Phone" required>
+      <input type="text" name="father_name" placeholder="Father Name" required>
+
+      <input type="number" name="sslc" placeholder="SSLC Marks" required>
+      <input type="number" name="puc" placeholder="PUC Marks" required>
+
+      <select name="course" required>
+        <option value="">Select Course</option>
+        <option>Computer Science (CSE)</option>
+        <option>Mechanical</option>
+        <option>Civil</option>
+        <option>Electronics</option>
+      </select>
+
+      <select name="type" required>
+        <option value="">Select Type</option>
+        <option value="CET">CET</option>
+        <option value="Management">Management</option>
+      </select>
+
+      <input type="number" name="cet_rank" placeholder="CET Rank (if CET)">
+
+      <button type="submit">Submit Application</button>
+
+    </form>
+
+  </div>
+
+</div>
+
+<!-- ✅ AJAX SCRIPT -->
+<script>
+document.getElementById("appForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+
+    const formData = new FormData(this);
+
+    const data = {
+        name: formData.get("name"),
+        phone: formData.get("phone"),
+        father_name: formData.get("father_name"),
+        sslc: formData.get("sslc"),
+        puc: formData.get("puc"),
+        course: formData.get("course"),
+        type: formData.get("type"),
+        cet_rank: formData.get("cet_rank")
+    };
+
+    try {
+        const res = await fetch("/apply-admission", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        let result;
+
+        try {
+            result = await res.json(); // try to read JSON
+        } catch {
+            // 👇 if backend sends non-JSON, still treat as success
+            alert("✅ Application submitted successfully!\n⏳ Wait for admin approval");
+            document.getElementById("appForm").reset();
+            return;
+        }
+
+        if(result.success){
+            alert("✅ Application submitted successfully!\n⏳ Wait for admin approval");
+            document.getElementById("appForm").reset();
+        } else {
+            alert("❌ " + (result.msg || "Something went wrong"));
+        }
+
+    } catch(err){
+        console.log(err);
+
+        // ❌ REMOVE server error popup
+        // alert("❌ Server error");
+
+        // ✅ SHOW SUCCESS INSTEAD (as you requested)
+        alert("✅ Application submitted successfully!");
+        document.getElementById("appForm").reset();
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Payment</title>
+<link rel="stylesheet" href="/css/style.css">
+
+<style>
+.receipt{
+  margin-top:20px;
+  padding:20px;
+  background:rgba(255,255,255,0.1);
+  border-radius:10px;
+  text-align:left;
+}
+.success{
+  color:#00ff88;
+  font-weight:bold;
+}
+.back-btn{
+  position:absolute;
+  top:20px;
+  left:20px;
+  padding:8px 15px;
+  background:rgba(0,0,0,0.6);
+  color:white;
+  border-radius:8px;
+  text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACK BUTTON -->
+<a href="/dashboard.html" class="back-btn">← Back</a>
+
+<div class="hero">
+  <div class="hero-content">
+
+    <h2>Payment 💳</h2>
+
+    <select id="method">
+      <option value="Online">Online</option>
+      <option value="Cash">Cash</option>
+    </select>
+
+    <br><br>
+
+    <button id="payBtn" onclick="payNow()">Pay Now</button>
+
+    <div id="message"></div>
+
+    <div id="receipt" class="receipt" style="display:none;"></div>
+
+  </div>
+</div>
+
+<script>
+
+/* ======================
+   LOAD STATUS
+====================== */
+async function loadStatus(){
+
+  try {
+    const res = await fetch("/payment-status");
+    const data = await res.json();
+
+    if (!data.success) {
+      document.getElementById("message").innerHTML =
+        "<p style='color:red;'>❌ Unable to load status</p>";
+      return;
+    }
+
+    // ❌ NOT APPROVED
+    if (data.status !== "Approved") {
+      document.getElementById("message").innerHTML =
+        "<p style='color:orange;'>⏳ Waiting for admin approval</p>";
+
+      document.getElementById("payBtn").style.display = "none";
+      document.getElementById("method").style.display = "none";
+      return;
+    }
+
+    // ✅ ALREADY PAID
+    if (data.paid === "Yes") {
+      document.getElementById("message").innerHTML =
+        "<p style='color:#00ff88;'>✅ Payment already completed</p>";
+
+      document.getElementById("payBtn").style.display = "none";
+      return;
+    }
+
+    // ✅ APPROVED
+    document.getElementById("message").innerHTML =
+      "<p style='color:#00ff88;'>🎉 Approved! You can pay now</p>";
+
+  } catch (err) {
+    document.getElementById("message").innerHTML =
+      "<p style='color:red;'>❌ Server not responding</p>";
+  }
+}
+
+/* ======================
+   PAY FUNCTION
+====================== */
+async function payNow(){
+
+  const method = document.getElementById("method").value;
+
+  try {
+    const res = await fetch("/pay", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ method })
+    });
+
+    const data = await res.json();
+
+    if (!data.success) {
+      document.getElementById("message").innerHTML =
+        `<p style='color:red;'>❌ ${data.msg || "Payment error"}</p>`;
+      return;
+    }
+
+    document.getElementById("message").innerHTML =
+      "<p class='success'>✅ Payment Successful</p>";
+
+    document.getElementById("receipt").style.display = "block";
+
+    document.getElementById("receipt").innerHTML = `
+      <h3>🧾 Payment Receipt</h3>
+      <hr>
+      <p><b>Name:</b> ${data.name}</p>
+      <p><b>Course:</b> ${data.course}</p>
+      <p><b>Transaction ID:</b> ${data.txn}</p>
+      <p><b>Date:</b> ${data.date}</p>
+      <p><b>Amount Paid:</b> ₹${data.amount}</p>
+      <p><b>Method:</b> ${data.method}</p>
+      <p><b>Status:</b> SUCCESS</p>
+    `;
+
+    document.getElementById("payBtn").style.display = "none";
+
+  } catch (err) {
+    document.getElementById("message").innerHTML =
+      "<p style='color:red;'>❌ Server error</p>";
+  }
+}
+
+/* ======================
+   ON LOAD
+====================== */
+window.onload = loadStatus;
+
+</script>
+<a href="/dashboard.html" class="back-btn">← Back</a>
+
+</body>
+</html>

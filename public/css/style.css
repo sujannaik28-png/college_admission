@@ -1,0 +1,197 @@
+/* ===== RESET ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Segoe UI', sans-serif;
+  overflow-x:hidden;
+  color:white;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:60px;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:0 25px;
+
+  background:rgba(0,0,0,0.5);
+  backdrop-filter:blur(10px);
+
+  z-index:1000;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:bold;
+}
+
+/* ===== HAMBURGER ===== */
+.menu-btn{
+  font-size:26px;
+  cursor:pointer;
+
+  padding:8px 12px;
+  border-radius:8px;
+
+  background:rgba(0,0,0,0.6);
+
+  transition:0.3s;
+}
+
+.menu-btn:hover{
+  background:rgba(0,0,0,0.9);
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+  position:fixed;
+  top:0;
+  right:-260px;
+
+  width:260px;
+  height:100vh;
+
+  background:rgba(0,0,0,0.95);
+
+  padding:80px 25px;
+
+  transition:0.4s;
+
+  z-index:1200;
+}
+
+.sidebar.active{
+  right:0;
+}
+
+.sidebar a{
+  display:block;
+  color:white;
+  text-decoration:none;
+
+  margin:15px 0;
+  padding:10px;
+
+  border-radius:8px;
+}
+
+.sidebar a:hover{
+  background:rgba(255,255,255,0.1);
+  color:#00c6ff;
+}
+
+/* ===== OVERLAY ===== */
+.overlay{
+  position:fixed;
+  top:0;
+  left:0;
+
+  width:100%;
+  height:100vh;
+
+  background:rgba(0,0,0,0.6);
+
+  opacity:0;
+  visibility:hidden;
+
+  transition:0.3s;
+
+  z-index:1100;
+}
+
+.overlay.active{
+  opacity:1;
+  visibility:visible;
+}
+
+/* ===== HERO ===== */
+.hero{
+  height:100vh;
+
+  background:url('https://images.unsplash.com/photo-1580582932707-520aed937b7b')
+             center/cover no-repeat;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+
+  position:relative;
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+}
+
+.hero-content{
+  position:relative;
+  z-index:1;
+}
+
+.hero h1{
+  font-size:48px;
+}
+
+.hero p{
+  margin-top:10px;
+  opacity:0.8;
+}
+
+.hero button{
+  margin-top:20px;
+  padding:12px 25px;
+
+  border:none;
+  border-radius:8px;
+
+  background:linear-gradient(45deg,#00c6ff,#0072ff);
+  color:white;
+
+  font-size:16px;
+  cursor:pointer;
+}
+
+.hero button:hover{
+  transform:scale(1.05);
+}
+
+/* ===== FEATURES ===== */
+.features{
+  background:#111827;
+
+  padding:60px 20px;
+
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  flex-wrap:wrap;
+}
+
+.card{
+  width:260px;
+  padding:25px;
+
+  border-radius:15px;
+
+  background:rgba(255,255,255,0.08);
+  text-align:center;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+}

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  height: 100vh;
+
+  background: linear-gradient(135deg, #6a5acd, #8360c3);
+  color: white;
+}
+
+/* Top Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: rgba(0,0,0,0.2);
+}
+
+.navbar h2 {
+  margin: 0;
+}
+
+.logout-btn {
+  background: #ff4d4d;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background: #cc0000;
+}
+
+/* Dashboard Container */
+.container {
+  text-align: center;
+  margin-top: 80px;
+}
+
+/* Cards */
+.card {
+  width: 300px;
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+/* Buttons */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #00c6ff;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #0072ff;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <h2>🎓 Student Dashboard</h2>
+  <button class="logout-btn" onclick="logout()">Logout</button>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+
+  <!-- Apply -->
+  <div class="card">
+    <h3>📝 Apply Admission</h3>
+    <p>Fill your admission form</p>
+    <a href="/application.html">
+      <button class="btn">Apply Now</button>
+    </a>
+  </div>
+
+  <!-- Status -->
+  <div class="card">
+    <h3>📋 Check Status</h3>
+    <p>View application status</p>
+    <a href="/check-status">
+      <button class="btn">Check Status</button>
+    </a>
+  </div>
+
+  <!-- Payment -->
+  <div class="card">
+    <h3>💳 Payment</h3>
+    <p>Pay after approval</p>
+    <a href="/payment.html">
+      <button class="btn">Pay Now</button>
+    </a>
+  </div>
+
+</div>
+
+<script>
+function logout(){
+  fetch('/logout')
+  .then(() => {
+    window.location.href = '/login.html';
+  });
+}
+</script>
+
+</body>
+</html>

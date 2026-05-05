@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>College Portal</title>
+
+<style>
+
+/* ===== RESET ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Segoe UI', sans-serif;
+  overflow-x:hidden;
+  color:white;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  height:65px;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:0 30px;
+
+  background:rgba(0,0,0,0.5);
+  backdrop-filter:blur(12px);
+
+  z-index:1000;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:bold;
+}
+
+/* ===== HAMBURGER ===== */
+.menu-btn{
+  font-size:26px;
+  cursor:pointer;
+
+  padding:8px 12px;
+  border-radius:10px;
+
+  background:rgba(0,0,0,0.6);
+
+  transition:0.3s;
+}
+
+.menu-btn:hover{
+  background:rgba(0,0,0,0.9);
+  transform:scale(1.1);
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+  position:fixed;
+  right:-260px;
+  top:0;
+
+  width:260px;
+  height:100vh;
+
+  background:rgba(0,0,0,0.95);
+
+  padding:90px 25px;
+  transition:0.4s;
+
+  z-index:1200;
+}
+
+.sidebar.active{
+  right:0;
+}
+
+.sidebar a{
+  display:block;
+  color:white;
+  text-decoration:none;
+
+  margin:18px 0;
+  padding:12px;
+
+  border-radius:10px;
+  font-size:16px;
+
+  transition:0.3s;
+}
+
+.sidebar a:hover{
+  background:rgba(255,255,255,0.1);
+  color:#00c6ff;
+}
+
+/* ===== OVERLAY ===== */
+.overlay{
+  position:fixed;
+  top:0;
+  left:0;
+
+  width:100%;
+  height:100vh;
+
+  background:rgba(0,0,0,0.6);
+
+  opacity:0;
+  visibility:hidden;
+
+  transition:0.3s;
+
+  z-index:1100;
+}
+
+.overlay.active{
+  opacity:1;
+  visibility:visible;
+}
+
+/* ===== HERO ===== */
+.hero{
+  height:100vh;
+
+  background:linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.65)),
+  url('https://images.unsplash.com/photo-1580582932707-520aed937b7b')
+  center/cover no-repeat;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.hero-content{
+  max-width:600px;
+}
+
+.hero h1{
+  font-size:48px;
+  margin-bottom:10px;
+}
+
+.hero p{
+  opacity:0.85;
+  margin-bottom:20px;
+}
+
+/* BUTTON */
+.hero button{
+  padding:14px 30px;
+
+  border:none;
+  border-radius:10px;
+
+  background:linear-gradient(45deg,#00c6ff,#0072ff);
+  color:white;
+
+  font-size:16px;
+  cursor:pointer;
+
+  transition:0.3s;
+}
+
+.hero button:hover{
+  transform:scale(1.05);
+}
+
+/* ===== FEATURES ===== */
+.features{
+  background:#111827;
+
+  padding:70px 20px;
+
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  flex-wrap:wrap;
+}
+
+/* CARD */
+.card{
+  width:260px;
+
+  padding:30px;
+  border-radius:18px;
+
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(10px);
+
+  text-align:center;
+
+  transition:0.3s;
+}
+
+.card h3{
+  margin-bottom:10px;
+}
+
+.card:hover{
+  transform:translateY(-10px) scale(1.03);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">College Portal 🎓</div>
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+</div>
+
+<!-- SIDEBAR -->
+<div id="sidebar" class="sidebar">
+  <a href="/register.html">👤 Signup</a>
+  <a href="/login.html">🔐 Login</a>
+  <a href="/admin.html">⚙ Admin Login</a>
+</div>
+
+<!-- OVERLAY -->
+<div id="overlay" class="overlay" onclick="toggleMenu()"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <h1>Welcome to Our College 🎓</h1>
+    <p>Admissions Open 2026</p>
+    <button onclick="location.href='/register.html'">Apply Now</button>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="features">
+  <div class="card">
+    <h3>📊 Placement</h3>
+    <p>95% students placed</p>
+  </div>
+
+  <div class="card">
+    <h3>🌿 Campus</h3>
+    <p>Modern smart campus</p>
+  </div>
+
+  <div class="card">
+    <h3>👨‍🏫 Faculties</h3>
+    <p>Experienced professors</p>
+  </div>
+</div>
+
+<script>
+function toggleMenu(){
+  document.getElementById("sidebar").classList.toggle("active");
+  document.getElementById("overlay").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

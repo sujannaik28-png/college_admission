@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Login</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* 🌈 Same gradient as your app */
+  background: linear-gradient(135deg, #6a5acd, #8360c3);
+}
+
+/* Container */
+.card {
+  background: rgba(255,255,255,0.1);
+  padding: 30px;
+  border-radius: 15px;
+  width: 350px;
+  text-align: center;
+  color: white;
+  backdrop-filter: blur(10px);
+}
+
+/* Inputs */
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+}
+
+/* Button */
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #00c6ff;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #0072ff;
+}
+
+/* Back button */
+.back-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: white;
+  color: black;
+  padding: 8px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.back-btn:hover {
+  background: #ddd;
+}
+
+/* Error */
+#error {
+  color: #ff4d4d;
+  margin-top: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- 🔙 BACK BUTTON -->
+<a href="/index.html" class="back-btn">⬅ Back</a>
+
+<div class="card">
+
+<h2>Admin Login</h2>
+
+<form id="form">
+  <input name="username" placeholder="Username" required>
+  <input type="password" name="password" placeholder="Password" required>
+  <button type="submit">Login</button>
+</form>
+
+<p id="error"></p>
+
+</div>
+
+<script>
+document.getElementById("form").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  let data = new URLSearchParams(new FormData(this));
+
+  fetch('/admin-login', {
+    method: 'POST',
+    body: data
+  })
+  .then(res => res.text())
+  .then(res => {
+
+    if(res === "OK"){
+      window.location.href = "/admin-dashboard";
+    } else {
+      document.getElementById("error").innerText = "❌ Invalid Login";
+    }
+
+  });
+});
+</script>
+
+</body>
+</html>
